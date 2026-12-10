@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Führerscheinklar</title>
+<title>Führerscheinklar – Führerschein Klasse B einfach lernen</title>
+<meta name="description" content="Führerschein in Deutschland Schritt für Schritt: Fahrplan zum Führerschein, Verkehrszeichen mit Erklärung, Vorfahrtsregeln, Übungsfragen und Kreuzungstraining. Kostenlos lernen mit Führerscheinklar.">
+<link rel="canonical" href="https://fuehrerscheinklar.de/">
+<meta property="og:title" content="Führerscheinklar – Führerschein Klasse B einfach lernen">
+<meta property="og:description" content="Fahrplan, Verkehrszeichen, Vorfahrtsregeln und Übungsfragen für den Pkw-Führerschein in Deutschland.">
+<meta property="og:url" content="https://fuehrerscheinklar.de/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
 <meta name="claude:search" content="Führerscheinklar ist ein interaktiver deutscher Lernbegleiter für den Pkw-Führerschein Klasse B. Lernende folgen einem Fahrplan zum Führerschein, sammeln XP in kurzen Lektionen mit Wissenscheck, durchsuchen eine Verkehrszeichen-Bibliothek, üben mit erklärten Quizfragen und einer Kreuzungssimulation und sehen ihren Fortschritt in einem Dashboard. Es wirkt wie eine moderne Lern-App mit dunkelgrüner Seitenleiste, Pastellkacheln und Lernpfad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -710,7 +717,7 @@ function route(){cancelAnimationFrame(anim);clearTimeout(anim);const h=(location
  else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else notFound();
  setNav(h.split('-')[0]||'start');renderStats();
  if(h!=='start'&&h!==''&&h!=='suche')focusH();else window.scrollTo(0,0);
- document.title=(h==='start'||!h)?'Führerscheinklar':'Führerscheinklar · '+(V.querySelector('h1')?.textContent||'')}
+ document.title=(h==='start'||!h)?'Führerscheinklar – Führerschein Klasse B einfach lernen':'Führerscheinklar · '+(V.querySelector('h1')?.textContent||'')}
 addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(location.hash!=='#kreuzung'||e.target.matches('input,textarea'))return;
  if(/^[1-4]$/.test(e.key)&&!JS.checked){JS.pick=JOPTS[+e.key-1][0];junction();V.querySelector(`[data-j="${JS.pick}"]`).focus()}
