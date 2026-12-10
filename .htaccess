@@ -1,0 +1,13 @@
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+DirectorySlash On
+
+# Quellcode und Build-Skript nicht ausliefern
+RedirectMatch 404 ^/(_src|\.git)(/|$)
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>
+RedirectMatch 404 ^/README\.md$
