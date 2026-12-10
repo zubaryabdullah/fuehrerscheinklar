@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DriveWise</title>
-<meta name="claude:search" content="DriveWise ist ein interaktiver deutscher Lernbegleiter für den Pkw-Führerschein Klasse B. Lernende folgen einem Fahrplan zum Führerschein, sammeln XP in kurzen Lektionen mit Wissenscheck, durchsuchen eine Verkehrszeichen-Bibliothek, üben mit erklärten Quizfragen und einer Kreuzungssimulation und sehen ihren Fortschritt in einem Dashboard. Es wirkt wie eine moderne Lern-App mit dunkelgrüner Seitenleiste, Pastellkacheln und Lernpfad.">
+<title>Führerscheinklar</title>
+<meta name="claude:search" content="Führerscheinklar ist ein interaktiver deutscher Lernbegleiter für den Pkw-Führerschein Klasse B. Lernende folgen einem Fahrplan zum Führerschein, sammeln XP in kurzen Lektionen mit Wissenscheck, durchsuchen eine Verkehrszeichen-Bibliothek, üben mit erklärten Quizfragen und einer Kreuzungssimulation und sehen ihren Fortschritt in einem Dashboard. Es wirkt wie eine moderne Lern-App mit dunkelgrüner Seitenleiste, Pastellkacheln und Lernpfad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ button{font-family:inherit}
 .mlogo{display:none}
 .tabs{display:none}
 main{min-height:calc(100% - 69px)}
-@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}.side{display:none}.mlogo{display:flex;padding:0}.top{padding:10px 14px;flex-wrap:wrap}.top form{order:3;flex-basis:100%;max-width:none}
+@media (max-width:900px){.app{grid-template-columns:minmax(0,1fr);background:none}.side{display:none}.mlogo{display:flex;padding:0;font-size:18px;gap:8px}.top{padding:10px 14px;flex-wrap:wrap}.top form{order:3;flex-basis:100%;max-width:none}
  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;background:var(--forest);z-index:9;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .tabs{width:100%;overflow:hidden}
  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#CFDDD7;text-decoration:none;font:700 11.5px "Nunito Sans",sans-serif;padding:6px 1px;border-radius:10px;min-height:48px;overflow:hidden}
@@ -61,13 +61,13 @@ main{min-height:calc(100% - 69px)}
 <a class="sr" href="#main" style="left:8px;top:8px">Zum Inhalt springen</a>
 <div class="app">
 <aside class="side" aria-label="Seitenleiste">
-  <a class="logo" href="#start"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#287A59"/><path d="M11 30 L15 4 M23 30 L19 4" stroke="#F7F8F5" stroke-width="2.5"/><path d="M17 27v-4M17 18v-4M17 9V6" stroke="#F4B942" stroke-width="2.5"/></svg>DriveWise</a>
+  <a class="logo" href="#start"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#287A59"/><path d="M11 30 L15 4 M23 30 L19 4" stroke="#F7F8F5" stroke-width="2.5"/><path d="M17 27v-4M17 18v-4M17 9V6" stroke="#F4B942" stroke-width="2.5"/></svg>Führerscheinklar</a>
   <nav aria-label="Hauptnavigation" id="sidenav"></nav>
   <div class="foot">Stand: 7. Dezember 2026<br>Fortschritt wird nur auf diesem Gerät gespeichert.</div>
 </aside>
 <div>
 <header class="top">
-  <a class="logo mlogo" href="#start" style="color:var(--ink)"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#287A59"/><path d="M11 30 L15 4 M23 30 L19 4" stroke="#F7F8F5" stroke-width="2.5"/><path d="M17 27v-4M17 18v-4M17 9V6" stroke="#F4B942" stroke-width="2.5"/></svg>DriveWise</a>
+  <a class="logo mlogo" href="#start" style="color:var(--ink)"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#287A59"/><path d="M11 30 L15 4 M23 30 L19 4" stroke="#F7F8F5" stroke-width="2.5"/><path d="M17 27v-4M17 18v-4M17 9V6" stroke="#F4B942" stroke-width="2.5"/></svg>Führerscheinklar</a>
   <form role="search" id="ts"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><label for="tq" class="sr">Suchen</label><input id="tq" type="search" placeholder="Zeichen, Regeln oder Schritte suchen" autocomplete="off"></form>
   <div class="stats" id="stats"></div>
 </header>
@@ -104,7 +104,7 @@ main{min-height:calc(100% - 69px)}
 
 <style>
 .hero{background:var(--forest);color:#F7F8F5;border-radius:24px;padding:clamp(20px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,3vw,36px);align-items:center}
-.hero .brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.hero .brand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .hero .brand b{font:900 22px Nunito,sans-serif;color:#fff}
 .badge{background:#1E4A3C;color:#5FD39A;font:800 14px "Nunito Sans",sans-serif;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .hero h1{font-size:clamp(32px,4.4vw,50px);color:#fff;font-weight:900}
@@ -285,7 +285,7 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 @media (max-width:720px){.foot2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <template id="foot"><footer class="foot2">
-  <div><h2>Über diesen Leitfaden</h2><p>Stand: <b>7. Dezember 2026</b>. DriveWise erklärt den Pkw-Führerschein Klasse B nach den heute geltenden Regeln. Eine vom Bundestag beschlossene Reform soll Ausbildung und Prüfung voraussichtlich ab <b>1. Juli 2027</b> ändern; bis dahin gilt das bisherige System.</p>
+  <div><h2>Über diesen Leitfaden</h2><p>Stand: <b>7. Dezember 2026</b>. Führerscheinklar (fuehrerscheinklar.de) erklärt den Pkw-Führerschein Klasse B nach den heute geltenden Regeln. Eine vom Bundestag beschlossene Reform soll Ausbildung und Prüfung voraussichtlich ab <b>1. Juli 2027</b> ändern; bis dahin gilt das bisherige System.</p>
   <p>Anforderungen und Gebühren unterscheiden sich je nach Fahrerlaubnisbehörde und persönlicher Situation. Angaben mit <span class="draft">Entwurf: prüfen</span> müssen noch bei deiner Behörde bestätigt werden. Allgemeine Information, keine Rechtsberatung. Alle Übungsfragen sind eigene Fragen und stammen nicht aus dem amtlichen Fragenkatalog.</p></div>
   <div><h2>Offizielle Quellen</h2><ul>
    <li><a href="https://www.gesetze-im-internet.de/stvo_2013/">Straßenverkehrs-Ordnung (StVO)</a></li>
@@ -298,7 +298,7 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 <script>
 {
 /* ---------- speicher ---------- */
-const KEY='drivewise.de.v1';let mem=null;
+const KEY='fuehrerscheinklar.v1';let mem=null;
 const blank=()=>({lessons:{},checks:{},road:{},quizzes:[],missed:[],seen:{},junction:null,xp:0,days:{}});
 function load(){try{const s=localStorage.getItem(KEY);if(s)return Object.assign(blank(),JSON.parse(s))}catch(e){}return mem||blank()}
 function save(p){mem=p;try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}renderStats()}
@@ -526,7 +526,7 @@ function home(){
  const nl=nextLesson(),ret=hasProgress()&&nl,todayXp=P.days[today()]||0;
  V.innerHTML=`<div class="page">
  <section class="hero" aria-labelledby="h1"><div>
-  <div class="brand"><b>DRIVEWISE</b><span class="badge">Smarter lernen</span></div>
+  <div class="brand"><b>FÜHRERSCHEINKLAR</b><span class="badge">Smarter lernen</span></div>
   <h1 id="h1">Dein Führerschein in Deutschland, Schritt für Schritt.</h1>
   <p>Verstehe den Weg zum Führerschein, lerne die Verkehrsregeln und übe echte Verkehrssituationen.</p>
   <form class="hs" role="search" id="hs"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#14201D" stroke-width="2.2"/><path d="M15.5 15.5 L21 21" stroke="#14201D" stroke-width="2.2" stroke-linecap="round"/></svg><label for="hq" class="sr">Suchen</label><input id="hq" type="search" placeholder="Verkehrszeichen, Regeln oder Führerschein-Schritte suchen" autocomplete="off"></form>
@@ -600,7 +600,7 @@ function searchView(){
 }
 function docHead(icon,title,props){return`<div class="ico">${icon}</div><h1 tabindex="-1">${title}</h1><div class="props">${props.map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}</div>`}
 function roadmap(){const done=ROAD.filter(r=>P.road[r.id]).length;
- V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">DriveWise</a> / Nachschlagen</div>
+ V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>
  ${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#287A59" stroke-width="1.8">${I.map.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Fahrplan zum Führerschein',[['Klasse','B (Pkw)'],['Fortschritt',`${done} von ${ROAD.length} Schritten`],['Zuletzt geprüft','7. Dezember 2026'],['Quellen','<a href="https://www.gesetze-im-internet.de/fev_2010/">FeV</a>, <a href="https://www.bmv.de/">BMV</a>']])}
  <p>Sechs Schritte von der ersten Frage bis zum Führerschein in der Hand. Klappe einen Schritt auf und hake ihn ab, wenn du ihn erledigt hast.</p>
  <div class="bar" style="margin:14px 0 18px"><i style="width:${done/ROAD.length*100}%"></i></div>
@@ -610,7 +610,7 @@ function roadmap(){const done=ROAD.filter(r=>P.road[r.id]).length;
  V.querySelectorAll('.chk').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.r;if(P.road[id])delete P.road[id];else{P.road[id]=1;addXp(5)}save(P);roadmap();V.querySelector(`[data-r="${id}"]`).focus()}));
 }
 function exchange(){
- V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">DriveWise</a> / Nachschlagen</div>
+ V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>
  ${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#2F5DA8" stroke-width="1.8">${I.globe.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Mit ausländischem Führerschein in Deutschland',[['Für','Neu Zugezogene'],['Zuletzt geprüft','7. Dezember 2026'],['Quelle','<a href="https://www.gesetze-im-internet.de/fev_2010/">FeV §§ 29, 31, Anlage 11</a>']])}
  <p>Was gilt, hängt davon ab, wo dein Führerschein ausgestellt wurde und seit wann du in Deutschland wohnst.</p>
  <details class="tog" open><summary><svg class="car" viewBox="0 0 10 10"><path d="M3 1 L7 5 L3 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Führerschein aus der EU oder dem EWR</h3></summary><div class="body" style="padding-left:40px"><p>Dein Führerschein gilt in Deutschland weiter. Umschreiben musst du ihn nicht. Ist er nach altem nationalem Recht befristet, musst du ihn eventuell nach Ablauf umtauschen.</p></div></details>
@@ -618,7 +618,7 @@ function exchange(){
  <div class="callout">${I.bulb}<div>Prüfe vor dem Antrag die aktuelle Länderliste in der FeV und die Seite deiner Führerscheinstelle. Die Regeln hängen auch von deinem Aufenthaltsstatus und davon ab, wie lange du den Führerschein schon hast.</div></div>
  <p><a class="btn ghost" href="#fahrplan">Zurück zum Fahrplan</a></p></div>${foot()}`;
 }
-function glossary(){V.innerHTML=`<div class="page doc" style="max-width:1000px"><div class="crumb"><a href="#start">DriveWise</a> / Nachschlagen</div>${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#7D4A8C" stroke-width="1.8">${I.abc.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Begriffe A–Z',[['Einträge',GLOSS.length],['Zuletzt geprüft','7. Dezember 2026']])}<div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></div>${foot()}`}
+function glossary(){V.innerHTML=`<div class="page doc" style="max-width:1000px"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#7D4A8C" stroke-width="1.8">${I.abc.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Begriffe A–Z',[['Einträge',GLOSS.length],['Zuletzt geprüft','7. Dezember 2026']])}<div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></div>${foot()}`}
 let signFilter='alle',signQ='';
 function signs(){const cats=[['alle','Alle'],['vorfahrt','Vorfahrt'],['tempo','Geschwindigkeit'],['regeln','Gebote und Verbote'],['autobahn','Autobahn']];
  V.innerHTML=`<div class="page"><h1 tabindex="-1">Verkehrszeichen</h1><p class="sub">${SIGNS.length} wichtige Zeichen mit amtlicher Nummer. Suche auf Deutsch oder Englisch.</p>
@@ -641,7 +641,7 @@ function quiz(){if(QZ&&!QZ.over)return quizRun();if(QZ&&QZ.over)return quizEnd()
   <button class="tile" data-start="mix" style="background:var(--forest);color:#fff;text-align:left;border:0;cursor:pointer;font:inherit"><h3 style="color:#fff">Gemischtes Quiz</h3><p style="color:#CFDDD7">10 Fragen aus allen Themen</p></button>
   ${Object.keys(TOPICS).map((t,i)=>`<button class="tile ${['g','y','bl','pu','g'][i]}" data-start="${t}" style="text-align:left;cursor:pointer;font:inherit"><h3>${TOPICS[t]}</h3><p>${Q.filter(q=>q.t===t).length} Fragen</p></button>`).join('')}
   ${missed.length?`<button class="tile y" data-start="missed" style="text-align:left;cursor:pointer;font:inherit;border:2px solid var(--yellow)"><h3>Fehler wiederholen</h3><p>${missed.length} Frage${missed.length>1?'n':''}, die du falsch hattest</p></button>`:''}
- </div><p class="meta" style="margin-top:18px">Alle Fragen sind eigene Übungsfragen von DriveWise und stammen nicht aus dem amtlichen Fragenkatalog von TÜV/DEKRA.</p></div>${foot()}`;
+ </div><p class="meta" style="margin-top:18px">Alle Fragen sind eigene Übungsfragen von Führerscheinklar und stammen nicht aus dem amtlichen Fragenkatalog von TÜV/DEKRA.</p></div>${foot()}`;
  V.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>startQuiz(b.dataset.start)))}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function startQuiz(kind,ids){const list=ids?ids.map(qById):kind==='mix'?shuffle(Q).slice(0,10):kind==='missed'?P.missed.map(qById).filter(Boolean):Q.filter(q=>q.t===kind);QZ={kind,list,i:0,ans:{},over:false,xp0:P.xp};quizRun();focusH()}
@@ -710,7 +710,7 @@ function route(){cancelAnimationFrame(anim);clearTimeout(anim);const h=(location
  else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else notFound();
  setNav(h.split('-')[0]||'start');renderStats();
  if(h!=='start'&&h!==''&&h!=='suche')focusH();else window.scrollTo(0,0);
- document.title=(h==='start'||!h)?'DriveWise':'DriveWise · '+(V.querySelector('h1')?.textContent||'')}
+ document.title=(h==='start'||!h)?'Führerscheinklar':'Führerscheinklar · '+(V.querySelector('h1')?.textContent||'')}
 addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(location.hash!=='#kreuzung'||e.target.matches('input,textarea'))return;
  if(/^[1-4]$/.test(e.key)&&!JS.checked){JS.pick=JOPTS[+e.key-1][0];junction();V.querySelector(`[data-j="${JS.pick}"]`).focus()}
