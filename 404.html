@@ -85,7 +85,8 @@ main{min-height:calc(100% - 69px)}
    <li><a href="https://www.gesetze-im-internet.de/fev_2010/">Fahrerlaubnis-Verordnung (FeV)</a></li>
    <li><a href="https://www.bmv.de/">Bundesministerium für Verkehr (BMV)</a></li>
    <li><a href="https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/kabinett-startet-reform-fahrschulausbildung-2431088">Bundesregierung: Reform der Fahrschulausbildung</a></li>
-   <li><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Bundestag: Gesetzentwurf (Juli 2026)</a></li></ul></div>
+   <li><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Bundestag: Gesetzentwurf (Juli 2026)</a></li></ul>
+   <p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></div>
 </footer></section></main>
 </div>
 </div>
@@ -307,7 +308,8 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
    <li><a href="https://www.gesetze-im-internet.de/fev_2010/">Fahrerlaubnis-Verordnung (FeV)</a></li>
    <li><a href="https://www.bmv.de/">Bundesministerium für Verkehr (BMV)</a></li>
    <li><a href="https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/kabinett-startet-reform-fahrschulausbildung-2431088">Bundesregierung: Reform der Fahrschulausbildung</a></li>
-   <li><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Bundestag: Gesetzentwurf (Juli 2026)</a></li></ul></div>
+   <li><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Bundestag: Gesetzentwurf (Juli 2026)</a></li></ul>
+   <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p></div>
 </footer></template>
 
 <script>
@@ -715,13 +717,27 @@ function progress(){const nl=nextLesson(),done=LESSONS.filter(l=>P.lessons[l.id]
  const pc=document.getElementById('pc');document.getElementById('px').addEventListener('click',()=>{pc.classList.add('show');document.getElementById('pn').focus()});
  document.getElementById('pn').addEventListener('click',()=>pc.classList.remove('show'));
  document.getElementById('py').addEventListener('click',()=>{P=blank();save(P);QZ=null;progress();focusH()})}
+function impressum(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Impressum</h1>
+ <section class="card"><h2>Angaben gemäß § 5 DDG</h2><p>Assad Mehmood<br>Norrbåcksgatan 43, lgh 1101<br>216 24 Malmö<br>Schweden</p>
+ <h2>Kontakt</h2><p>E-Mail: <a href="mailto:zubaryabdullah@gmail.com">zubaryabdullah@gmail.com</a></p>
+ <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>Assad Mehmood, Anschrift wie oben</p>
+ <h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+ <h2>Haftung für Inhalte und Links</h2><p>Die Inhalte dieser Website dienen der allgemeinen Information und ersetzen keine Rechtsberatung. Für verlinkte externe Seiten sind ausschließlich deren Betreiber verantwortlich.</p></section></div>${foot()}`}
+function datenschutz(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Datenschutzerklärung</h1>
+ <section class="card"><h2>1. Verantwortlicher</h2><p>Assad Mehmood, Norrbåcksgatan 43, lgh 1101, 216 24 Malmö, Schweden. E-Mail: <a href="mailto:zubaryabdullah@gmail.com">zubaryabdullah@gmail.com</a></p>
+ <h2>2. Hosting und Server-Logs</h2><p>Die Website wird bei Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Zypern, gehostet. Beim Aufruf verarbeitet der Server technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse und Browserkennung, um die Seite bereitzustellen und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Server-Logs werden nach kurzer Zeit automatisch gelöscht.</p>
+ <h2>3. Lernfortschritt im Browser</h2><p>Deinen Lernfortschritt (XP, Serie, Lektionen, Quiz-Ergebnisse) speichern wir nur im lokalen Speicher deines Browsers (Schlüssel „fuehrerscheinklar.v1“). Diese Daten verlassen dein Gerät nicht und werden nicht an uns übertragen. Die Speicherung ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Website-Daten in deinem Browser entfernst.</p>
+ <h2>4. Schriftarten (Google Fonts)</h2><p>Zur Darstellung laden wir Schriftarten von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird deine IP-Adresse an Google übermittelt; eine Übermittlung an Google LLC in den USA ist möglich. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Rechtsgrundlage ist unser berechtigtes Interesse an einer einheitlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+ <h2>5. Kontakt per E-Mail</h2><p>Wenn du uns schreibst, verarbeiten wir deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b oder f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind.</p>
+ <h2>6. Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+ <p class="meta">Stand: Dezember 2026</p></section></div>${foot()}`}
 function notFound(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Seite nicht gefunden</h1><p>Diese Seite gibt es nicht (mehr). Vielleicht hilft dir die Suche oben.</p><p><a class="btn pri" href="#start">Zur Startseite</a></p></div>${foot()}`}
 function focusH(){const h=V.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}window.scrollTo(0,0)}
 
 /* ---------- seiten-adressen ---------- */
 const slug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const LSLUG={vorfahrt:'vorfahrtsregeln',tempo:'geschwindigkeit',zeichen:'verkehrszeichen-lesen',alkohol:'alkohol-und-probezeit',autobahn:'autobahn'};
-const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',fehlt:'/404.html'};
+const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',impressum:'/impressum/',datenschutz:'/datenschutz/',fehlt:'/404.html'};
 function P2(r){if(BASE[r])return BASE[r];let m;
  if((m=r.match(/^lektion-(\w+)$/))&&LSLUG[m[1]])return '/lernen/'+LSLUG[m[1]]+'/';
  if((m=r.match(/^schild-([\w-]+)$/))){const s=signById(m[1]);if(s)return '/verkehrszeichen/'+slug(s.de)+'-'+s.id+'/'}
@@ -744,6 +760,8 @@ function metaFor(h){const t1=V.querySelector('h1')?.textContent||'';let m;
   kreuzung:['Rechts vor links üben: Wer fährt zuerst? | Führerscheinklar','Interaktive Kreuzung ohne Schilder: Bestimme die richtige Reihenfolge und spiele die Situation Schritt für Schritt ab.'],
   fortschritt:['Dein Lernfortschritt | Führerscheinklar','Deine XP, Serie, Lektionen und Quiz-Ergebnisse auf einen Blick.'],
   suche:['Suche | Führerscheinklar','Verkehrszeichen, Regeln und Führerschein-Schritte durchsuchen.'],
+  impressum:['Impressum | Führerscheinklar','Impressum von Führerscheinklar (fuehrerscheinklar.de) nach § 5 DDG.'],
+  datenschutz:['Datenschutzerklärung | Führerscheinklar','Datenschutzerklärung von Führerscheinklar (fuehrerscheinklar.de).'],
   fehlt:['Seite nicht gefunden | Führerscheinklar','Diese Seite gibt es nicht.']};
  if(M[h])return M[h];
  if((m=h.match(/^lektion-(\w+)$/))){const l=LESSONS.find(x=>x.id===m[1]);return[TOPICS[l.id]+' einfach erklärt | Führerscheinklar',(l.cards.map(c=>c[1]).join(' ').replace(/<[^>]+>/g,'')).slice(0,150).replace(/\s\S*$/,'')+' …']}
@@ -751,7 +769,7 @@ function metaFor(h){const t1=V.querySelector('h1')?.textContent||'';let m;
  return[t1+' | Führerscheinklar','']}
 function setMeta(h){const[t,d]=metaFor(h);document.title=t;const q=(sel,attr,val)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,val)};
  const url=SITE+(h==='fehlt'?'/':P2(h));q('meta[name="description"]','content',d);q('link[rel="canonical"]','href',url);q('meta[property="og:url"]','content',url);q('meta[property="og:title"]','content',t);q('meta[property="og:description"]','content',d);
- let r=document.querySelector('meta[name="robots"]');if(!r){r=document.createElement('meta');r.name='robots';document.head.appendChild(r)}r.content=(h==='fortschritt'||h==='suche'||h==='fehlt')?'noindex, follow':'index, follow'}
+ let r=document.querySelector('meta[name="robots"]');if(!r){r=document.createElement('meta');r.name='robots';document.head.appendChild(r)}r.content=(h==='fortschritt'||h==='suche'||h==='fehlt'||h==='impressum'||h==='datenschutz')?'noindex, follow':'index, follow'}
 let CUR='start';
 function route(){cancelAnimationFrame(anim);clearTimeout(anim);
  const hh=location.hash.slice(1);if(hh&&ROUTES.includes(hh)){location.replace(P2(hh));return}
@@ -760,7 +778,7 @@ function route(){cancelAnimationFrame(anim);clearTimeout(anim);
  if(h==='start')home();else if(h==='fahrplan')roadmap();else if(h==='umschreiben')exchange();else if(h==='glossar')glossary();else if(h==='lernen')learn();
  else if((m=h.match(/^lektion-(\w+)$/))){if(L&&L.id!==m[1])L=null;lesson(m[1])}
  else if(h==='schilder')signs();else if((m=h.match(/^schild-([\w-]+)$/)))sign(m[1]);
- else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else notFound();
+ else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else if(h==='impressum')impressum();else if(h==='datenschutz')datenschutz();else notFound();
  setNav(h.split('-')[0]);renderStats();fixLinks();setMeta(h)}
 document.addEventListener('keydown',e=>{if(CUR!=='kreuzung'||e.target.matches('input,textarea'))return;
  if(/^[1-4]$/.test(e.key)&&!JS.checked){JS.pick=JOPTS[+e.key-1][0];junction();V.querySelector(`[data-j="${JS.pick}"]`).focus()}
