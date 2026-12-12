@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent
 APP = (ROOT / '_src' / 'app.html').read_text(encoding='utf-8')
 # Ratgeber- und Zeichentexte als <template> einfügen (werden von app.html per G()/SG() gelesen)
-EXTRA = ''.join((ROOT / '_src' / f).read_text(encoding='utf-8') for f in ('guides_a.html', 'guides_b.html', 'guides_c.html', 'signs_more.html', 'hubs.html'))
+EXTRA = ''.join((ROOT / '_src' / f).read_text(encoding='utf-8') for f in ('guides_a.html', 'guides_b.html', 'guides_c.html', 'guides_d.html', 'signs_more.html', 'hubs.html'))
 APP = APP.replace('<template id="foot">', EXTRA + '\n<template id="foot">', 1)
 SITE = 'https://fuehrerscheinklar.de'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
