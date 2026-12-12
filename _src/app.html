@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta name="claude:search" content="Führerscheinklar ist ein interaktiver deutscher Lernbegleiter für den Pkw-Führerschein Klasse B. Lernende folgen einem Fahrplan zum Führerschein, sammeln XP in kurzen Lektionen mit Wissenscheck, durchsuchen eine Verkehrszeichen-Bibliothek, üben mit erklärten Quizfragen und einer Kreuzungssimulation und sehen ihren Fortschritt in einem Dashboard. Es wirkt wie eine moderne Lern-App mit dunkelgrüner Seitenleiste, Pastellkacheln und Lernpfad.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9418029122617080" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -291,6 +292,7 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 .foot2 ul{margin:0;padding-left:1.1em}
 @media (max-width:720px){.foot2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>.guide{margin-top:24px}.guide h2{font-size:clamp(22px,2.6vw,27px);margin-bottom:12px}.guide h3{font-size:20px;margin:22px 0 8px}.guide p,.guide li{max-width:72ch}.guide li{margin-bottom:6px}.tw{overflow-x:auto;margin:12px 0}.tw table{border-collapse:collapse;width:100%;font-size:15px}.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tw th{font-weight:800}</style>
 <template id="foot"><footer class="foot2">
   <div><h2>Über diesen Leitfaden</h2><p>Stand: <b>7. Dezember 2026</b>. Führerscheinklar (fuehrerscheinklar.de) erklärt den Pkw-Führerschein Klasse B nach den heute geltenden Regeln. Eine vom Bundestag beschlossene Reform soll Ausbildung und Prüfung voraussichtlich ab <b>1. Juli 2027</b> ändern; bis dahin gilt das bisherige System.</p>
   <p>Anforderungen und Gebühren unterscheiden sich je nach Fahrerlaubnisbehörde und persönlicher Situation. Angaben mit <span class="draft">Entwurf: prüfen</span> müssen noch bei deiner Behörde bestätigt werden. Allgemeine Information, keine Rechtsberatung. Alle Übungsfragen sind eigene Fragen und stammen nicht aus dem amtlichen Fragenkatalog.</p></div>
@@ -300,7 +302,7 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
    <li><a href="https://www.bmv.de/">Bundesministerium für Verkehr (BMV)</a></li>
    <li><a href="https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/kabinett-startet-reform-fahrschulausbildung-2431088">Bundesregierung: Reform der Fahrschulausbildung</a></li>
    <li><a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Bundestag: Gesetzentwurf (Juli 2026)</a></li></ul>
-   <p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p></div>
+   <p><a href="#impressum">Impressum</a> · <a href="#kontakt">Kontakt</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#" id="cmp-link">Datenschutzeinstellungen</a></p></div>
 </footer></template>
 
 <script>
@@ -320,6 +322,7 @@ const hasProgress=()=>Object.keys(P.lessons).length||P.quizzes.length||P.junctio
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z0-9.]+/g,' ').trim();
 const term=(de,ex)=>`<span class="term" tabindex="0" title="${esc(ex)}">${esc(de)}</span>`;
+const G=id=>{const t=document.querySelector('template[data-g="'+id+'"]');return t?t.innerHTML:''};const SG=id=>{const t=document.querySelector('template[data-s="'+id+'"]');return t?`<section class="card guide" style="margin-top:24px">${t.innerHTML}</section>`:''};
 const dDE=s=>{const [y,m,d]=s.split('-');return`${+d}.${+m}.${y}`};
 
 /* ---------- icons ---------- */
@@ -554,7 +557,7 @@ function home(){
  <div class="row2">
   <div class="card goal">${ring(todayXp,GOAL)}<div><h2 style="font-size:22px">Tagesziel: ${GOAL} XP</h2><p class="meta" style="margin:0 0 10px">${todayXp>=GOAL?'Geschafft! Deine Serie läuft weiter.':`Noch ${GOAL-todayXp} XP heute. Eine Lektion bringt bis zu 40 XP.`}</p><a class="btn pri" style="min-height:44px" href="#lektion-${(nl||LESSONS[0]).id}">${nl?TOPICS[nl.id]:'Wiederholen'}</a></div></div>
   <div class="info"><b>Neue Regeln ab 2027.</b> Der Bundestag hat eine Reform beschlossen, die voraussichtlich ab 1. Juli 2027 gilt: weniger Sonderfahrten, ein kleinerer Fragenkatalog und begleitetes Üben nach bestandener Theorie. Bis dahin gelten die heutigen Regeln, und die lernst du hier. <a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1201318">Meldung des Bundestags</a></div>
- </div></div>${foot()}`;
+ </div>${G('hub-start')}</div>${foot()}`;
  document.getElementById('hs').addEventListener('submit',e=>{e.preventDefault();goSearch(document.getElementById('hq').value)});
  const fb=document.getElementById('hfb');
  V.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{V.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',x===b));const ok=b.dataset.p==='B';
@@ -567,7 +570,7 @@ function learn(){
  <div class="unit"><div><span style="opacity:.85;font-weight:700">Einheit 1 · Klasse B Grundlagen</span><h2>${done} von ${LESSONS.length} Lektionen geschafft</h2></div><a class="btn yel" style="min-height:44px" href="#lektion-${(nl||LESSONS[0]).id}">${nl?'Weiter':'Wiederholen'}</a></div>
  <div class="path">${LESSONS.map((l,i)=>{const st=P.lessons[l.id]?'done':(nl&&nl.id===l.id?'cur':'');return`<a class="node ${st}" href="#lektion-${l.id}"><span class="bub" aria-hidden="true">${st==='done'?'✓':i+1}</span><span><b>${TOPICS[l.id]}</b><span>${st==='done'?`Geschafft · ${P.checks[l.id]??0}/2 richtig`:st==='cur'?`Als Nächstes · ${l.min} Min.`:`${l.min} Min.`}</span></span></a>`}).join('')}
   <a class="node ${P.junction&&P.junction.ok?'done':''}" href="#kreuzung"><span class="bub" aria-hidden="true" style="${P.junction&&P.junction.ok?'':'background:#3D6FB8;box-shadow:0 6px 0 #2A4E86'}">${P.junction&&P.junction.ok?'✓':'★'}</span><span><b>Bonus: Kreuzung üben</b><span>Simulation · +30 XP</span></span></a>
- </div></div>${foot()}`;
+ </div>${G('hub-lernen')}</div>${foot()}`;
 }
 let L=null;
 function lesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return notFound();
@@ -579,7 +582,7 @@ function lesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return notFound();
  <h1 tabindex="-1" style="font-size:clamp(26px,3.4vw,36px)">${TOPICS[l.id]}</h1>${body}
  <div class="nav2"><button class="btn ghost" id="lb" ${i===0?'disabled':''}>Zurück</button>${!inCheck?`<button class="btn pri" id="ln">${i===l.cards.length-1?'Zum Check':'Weiter'}</button>`:checked?`<a class="btn pri" href="${nextAfter(id)}">${nextLabel(id)}</a>`:'<span class="meta" style="align-self:center">Beantworte beide Fragen</span>'}</div>
  ${inCheck&&checked?`<div class="fbk ok" role="status" style="margin-top:14px"><h3>Lektion geschafft! <span class="xpgain">+20 XP</span></h3>${l.check.filter(q=>L.ans[q]===qById(q).c).length} von ${l.check.length} richtig. Gespeichert auf diesem Gerät.</div>`:''}
- <section class="card" style="margin-top:26px"><h2 style="font-size:24px">Die Lektion zum Nachlesen</h2>${l.cards.map(c=>`<h3 style="font-size:19px;margin-top:14px">${c[0]}</h3><p style="margin:0">${c[1]}</p>`).join('')}</section></div>${foot()}`;
+ <section class="card" style="margin-top:26px"><h2 style="font-size:24px">Die Lektion zum Nachlesen</h2>${l.cards.map(c=>`<h3 style="font-size:19px;margin-top:14px">${c[0]}</h3><p style="margin:0">${c[1]}</p>`).join('')}</section>${G(l.id)}</div>${foot()}`;
  const b=document.getElementById('lb');b&&b.addEventListener('click',()=>{L.step--;lesson(id);focusH()});
  const nx=document.getElementById('ln');nx&&nx.addEventListener('click',()=>{L.step++;lesson(id);focusH()});
  V.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{const q=o.dataset.q;L.ans[q]=+o.dataset.i;answer(qById(q),+o.dataset.i);
@@ -615,6 +618,7 @@ function roadmap(){const done=ROAD.filter(r=>P.road[r.id]).length;
  <div class="bar" style="margin:14px 0 18px"><i style="width:${done/ROAD.length*100}%"></i></div>
  ${ROAD.map((r,i)=>`<details class="tog" ${i===ROAD.findIndex(x=>!P.road[x.id])?'open':''}><summary><svg class="car" viewBox="0 0 10 10"><path d="M3 1 L7 5 L3 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><button class="chk" type="button" aria-pressed="${!!P.road[r.id]}" data-r="${r.id}" aria-label="Schritt ${i+1} erledigt: ${esc(r.t)}">${P.road[r.id]?'✓':''}</button><h3>${i+1}. ${r.t}</h3><span class="meta" style="white-space:nowrap">${r.m}</span></summary><div class="body">${r.b}</div></details>`).join('')}
  <div class="callout">${I.bulb}<div><b>Schon einen Führerschein aus dem Ausland?</b> Vielleicht kannst du ihn nutzen oder umschreiben lassen. <a href="#umschreiben">Zum Ratgeber Umschreibung</a></div></div>
+${G('fahrplan')}
  <p class="meta">Anforderungen unterscheiden sich je nach Fahrerlaubnisbehörde; im Zweifel entscheidet deine Führerscheinstelle.</p></div>${foot()}`;
  V.querySelectorAll('.chk').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.r;if(P.road[id])delete P.road[id];else{P.road[id]=1;addXp(5)}save(P);roadmap();V.querySelector(`[data-r="${id}"]`).focus()}));
 }
@@ -625,15 +629,16 @@ function exchange(){
  <details class="tog" open><summary><svg class="car" viewBox="0 0 10 10"><path d="M3 1 L7 5 L3 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Führerschein aus der EU oder dem EWR</h3></summary><div class="body" style="padding-left:40px"><p>Dein Führerschein gilt in Deutschland weiter. Umschreiben musst du ihn nicht. Ist er nach altem nationalem Recht befristet, musst du ihn eventuell nach Ablauf umtauschen.</p></div></details>
  <details class="tog" open><summary><svg class="car" viewBox="0 0 10 10"><path d="M3 1 L7 5 L3 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>Führerschein von außerhalb der EU und des EWR</h3></summary><div class="body" style="padding-left:40px"><ul><li>Du darfst nach Begründung deines ordentlichen Wohnsitzes <b>6 Monate</b> damit fahren, eventuell mit Übersetzung oder Internationalem Führerschein.</li><li>Danach brauchst du einen deutschen Führerschein: die ${term('Umschreibung',gx('Umschreibung'))} bei der Fahrerlaubnisbehörde. Eine Verlängerung um bis zu 6 Monate ist möglich, wenn du glaubhaft machst, nicht länger als 12 Monate zu bleiben. <span class="draft">Entwurf: prüfen</span></li><li>Führerscheine aus Staaten der Anlage 11 FeV lassen sich oft ohne oder mit nur einer Prüfung umschreiben. Sonst brauchst du Theorie- und Fahrprüfung über eine Fahrschule, aber keine Mindestzahl an Fahrstunden.</li><li>Meist nötig: Original-Führerschein mit Übersetzung, Pass, biometrisches Foto, Sehtest, Erste-Hilfe-Nachweis und Meldebescheinigung. <span class="draft">Entwurf: prüfen</span></li></ul></div></details>
  <div class="callout">${I.bulb}<div>Prüfe vor dem Antrag die aktuelle Länderliste in der FeV und die Seite deiner Führerscheinstelle. Die Regeln hängen auch von deinem Aufenthaltsstatus und davon ab, wie lange du den Führerschein schon hast.</div></div>
+${G('umschreiben')}
  <p><a class="btn ghost" href="#fahrplan">Zurück zum Fahrplan</a></p></div>${foot()}`;
 }
-function glossary(){V.innerHTML=`<div class="page doc" style="max-width:1000px"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#7D4A8C" stroke-width="1.8">${I.abc.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Begriffe A–Z',[['Einträge',GLOSS.length],['Zuletzt geprüft','7. Dezember 2026']])}<div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></div>${foot()}`}
+function glossary(){V.innerHTML=`<div class="page doc" style="max-width:1000px"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#7D4A8C" stroke-width="1.8">${I.abc.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Begriffe A–Z',[['Einträge',GLOSS.length],['Zuletzt geprüft','7. Dezember 2026']])}<div class="gl">${GLOSS.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div>${G('hub-glossar')}</div>${foot()}`}
 let signFilter='alle',signQ='';
 function signs(){const cats=[['alle','Alle'],['vorfahrt','Vorfahrt'],['tempo','Geschwindigkeit'],['regeln','Gebote und Verbote'],['autobahn','Autobahn']];
  V.innerHTML=`<div class="page"><h1 tabindex="-1">Verkehrszeichen</h1><p class="sub">${SIGNS.length} wichtige Zeichen mit amtlicher Nummer. Suche auf Deutsch oder Englisch.</p>
  <form class="field" role="search" id="gf"><label for="gq" class="sr">Zeichen suchen</label><input id="gq" type="search" placeholder="z. B. Stop, Einfahrt, 274, Zebrastreifen" value="${esc(signQ)}" autocomplete="off"></form>
  <div class="chips" style="margin-bottom:18px" role="group" aria-label="Nach Art filtern">${cats.map(c=>`<button class="chip" aria-pressed="${signFilter===c[0]}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>
- <p class="meta" id="gc" aria-live="polite"></p><div class="signs" id="gl"></div></div>${foot()}`;
+ <p class="meta" id="gc" aria-live="polite"></p><div class="signs" id="gl"></div>${G('hub-schilder')}</div>${foot()}`;
  const draw=()=>{const t=norm(signQ).split(' ').filter(Boolean);const list=SIGNS.filter(s=>(signFilter==='alle'||s.topic===signFilter)&&t.every(w=>norm([s.de,s.en,s.kw,s.id,s.id.replace('-','.'),s.means].join(' ')).includes(w)));
   document.getElementById('gc').textContent=`${list.length} Zeichen`;
   document.getElementById('gl').innerHTML=list.map(s=>`<a class="card sg" href="#schild-${s.id}">${signSvg(s,'')}<b>${s.de}</b><span>Zeichen ${s.id.replace('-','.')}</span></a>`).join('')||'<p class="empty">Kein Zeichen gefunden. Versuche ein anderes Wort oder entferne den Filter.</p>'};
@@ -642,6 +647,7 @@ function signs(){const cats=[['alle','Alle'],['vorfahrt','Vorfahrt'],['tempo','G
 function sign(id){const s=signById(id);if(!s)return notFound();const rel=SIGNS.filter(x=>x.topic===s.topic&&x.id!==s.id).slice(0,4);
  V.innerHTML=`<div class="page" style="max-width:920px"><div class="crumb"><a href="#schilder">Verkehrszeichen</a> / Zeichen ${s.id.replace('-','.')}</div>
  <div class="signhero">${signSvg(s,'Zeichen '+s.de)}<div><h1 tabindex="-1">${s.de}</h1><p class="meta" style="margin-top:-4px">Zeichen ${s.id.replace('-','.')} nach StVO</p><p style="font-size:19px">${s.means}</p><div class="do"><b>Das tust du:</b> ${s.act}</div><p class="meta" style="margin-top:14px">Quelle: <a href="https://www.gesetze-im-internet.de/stvo_2013/">StVO, Anlagen 1 bis 3</a>. Darstellung zum Lernen vereinfacht.</p></div></div>
+ ${SG(s.id)}
  ${rel.length?`<h2 style="font-size:24px;margin-top:28px">Ähnliche Zeichen</h2><div class="signs">${rel.map(x=>`<a class="card sg" href="#schild-${x.id}">${signSvg(x,'')}<b>${x.de}</b><span>Zeichen ${x.id.replace('-','.')}</span></a>`).join('')}</div>`:''}</div>${foot()}`}
 let QZ=null;
 function quiz(){if(!QZ&&new URLSearchParams(location.search).has('fehler')&&P.missed.length){history.replaceState(null,'',location.pathname);return startQuiz('missed')}if(QZ&&!QZ.over)return quizRun();if(QZ&&QZ.over)return quizEnd();const missed=P.missed.filter(qById);
@@ -650,7 +656,7 @@ function quiz(){if(!QZ&&new URLSearchParams(location.search).has('fehler')&&P.mi
   <button class="tile" data-start="mix" style="background:var(--forest);color:#fff;text-align:left;border:0;cursor:pointer;font:inherit"><h3 style="color:#fff">Gemischtes Quiz</h3><p style="color:#CFDDD7">10 Fragen aus allen Themen</p></button>
   ${Object.keys(TOPICS).map((t,i)=>`<button class="tile ${['g','y','bl','pu','g'][i]}" data-start="${t}" style="text-align:left;cursor:pointer;font:inherit"><h3>${TOPICS[t]}</h3><p>${Q.filter(q=>q.t===t).length} Fragen</p></button>`).join('')}
   ${missed.length?`<button class="tile y" data-start="missed" style="text-align:left;cursor:pointer;font:inherit;border:2px solid var(--yellow)"><h3>Fehler wiederholen</h3><p>${missed.length} Frage${missed.length>1?'n':''}, die du falsch hattest</p></button>`:''}
- </div><p class="meta" style="margin-top:18px">Alle Fragen sind eigene Übungsfragen von Führerscheinklar und stammen nicht aus dem amtlichen Fragenkatalog von TÜV/DEKRA.</p></div>${foot()}`;
+ </div><p class="meta" style="margin-top:18px">Alle Fragen sind eigene Übungsfragen von Führerscheinklar und stammen nicht aus dem amtlichen Fragenkatalog von TÜV/DEKRA.</p>${G('hub-tests')}</div>${foot()}`;
  V.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>startQuiz(b.dataset.start)))}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function startQuiz(kind,ids){const list=ids?ids.map(qById):kind==='mix'?shuffle(Q).slice(0,10):kind==='missed'?P.missed.map(qById).filter(Boolean):Q.filter(q=>q.t===kind);QZ={kind,list,i:0,ans:{},over:false,xp0:P.xp};quizRun();focusH()}
@@ -681,7 +687,7 @@ function junction(){
  <fieldset style="border:0;padding:0;margin:0"><legend style="font:800 20px Nunito,sans-serif">In welcher Reihenfolge wird gefahren?</legend><div class="opts">${JOPTS.map(([v,l],k)=>{const cls=JS.checked?(v==='bac'?'right':v===JS.pick?'wrong':''):(JS.pick===v?'sel':'');return`<button class="opt ${cls}" data-j="${v}" aria-pressed="${JS.pick===v}" ${JS.checked?'disabled':''}><span class="l">${k+1}</span><span>${l}</span>${JS.checked&&v==='bac'?'<span class="mark">Richtig</span>':JS.checked&&v===JS.pick?'<span class="mark">Deine Antwort</span>':''}</button>`}).join('')}</div></fieldset>
  ${JS.checked?'':`<button class="btn pri" id="jc" ${JS.pick?'':'disabled'}>Antwort prüfen</button>`}
  <div id="jl" aria-live="polite">${JS.checked?jExplain():''}</div>
- <details class="txt"><summary>Textfassung der Situation</summary><p>Eine Kreuzung mit vier Zufahrten ohne Schilder und Ampel, also gilt „rechts vor links“. Du kommst von Süden und fährst geradeaus nach Norden. Auto B kommt von Osten (von dir aus rechts) und fährt geradeaus nach Westen. Auto C kommt von Westen (von dir aus links) und biegt rechts nach Süden ab. Richtige Reihenfolge: zuerst B, weil B von rechts kommt. Dann du, weil du für C von rechts kommst. Dann C.</p></details></div></div></div>${foot()}`;
+ <details class="txt"><summary>Textfassung der Situation</summary><p>Eine Kreuzung mit vier Zufahrten ohne Schilder und Ampel, also gilt „rechts vor links“. Du kommst von Süden und fährst geradeaus nach Norden. Auto B kommt von Osten (von dir aus rechts) und fährt geradeaus nach Westen. Auto C kommt von Westen (von dir aus links) und biegt rechts nach Süden ab. Richtige Reihenfolge: zuerst B, weil B von rechts kommt. Dann du, weil du für C von rechts kommst. Dann C.</p></details></div></div>${G('hub-kreuzung')}</div>${foot()}`;
  V.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{JS.pick=b.dataset.j;junction();V.querySelector(`[data-j="${JS.pick}"]`).focus()}));
  const c=document.getElementById('jc');c&&c.addEventListener('click',checkJ);
  document.getElementById('jn').addEventListener('click',stepJ);
@@ -714,13 +720,19 @@ function impressum(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Impressum<
  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p>Assad Mehmood, Anschrift wie oben</p>
  <h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
  <h2>Haftung für Inhalte und Links</h2><p>Die Inhalte dieser Website dienen der allgemeinen Information und ersetzen keine Rechtsberatung. Für verlinkte externe Seiten sind ausschließlich deren Betreiber verantwortlich.</p></section></div>${foot()}`}
+function kontakt(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Kontakt</h1>
+ <section class="card"><p>Du hast eine Frage zu einem Thema, einen Fehler entdeckt oder einen Vorschlag für eine neue Lektion? Schreib uns gern eine E-Mail an <a href="mailto:kontakt@fuehrerscheinklar.de"><b>kontakt@fuehrerscheinklar.de</b></a>. Wir lesen jede Nachricht und antworten in der Regel innerhalb weniger Werktage.</p>
+ <h2>Hinweise auf Fehler</h2><p>Verkehrsregeln, Gebühren und Abläufe ändern sich von Zeit zu Zeit, und manche Details regelt jede Fahrerlaubnisbehörde etwas anders. Wenn dir eine Angabe veraltet oder falsch vorkommt, nenne uns bitte die Seite und, wenn möglich, die Quelle, etwa die Seite deiner Führerscheinstelle oder den Paragrafen in der StVO oder FeV. So können wir die Angabe schnell prüfen und korrigieren.</p>
+ <h2>Was wir nicht leisten können</h2><p>Führerscheinklar ist ein unabhängiger Lernbegleiter und keine Behörde, Fahrschule oder Rechtsberatung. Wir können keine Auskunft zu deinem persönlichen Antrag, zu Bußgeldbescheiden oder Prüfungsterminen geben. Dafür sind deine Fahrerlaubnisbehörde, deine Fahrschule oder die Prüfstelle von TÜV oder DEKRA zuständig.</p>
+ <h2>Datenschutz</h2><p>Deine E-Mail-Adresse und den Inhalt deiner Nachricht verwenden wir nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>. Anbieter dieser Website ist Assad Mehmood; die vollständigen Angaben stehen im <a href="#impressum">Impressum</a>.</p></section></div>${foot()}`}
 function datenschutz(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Datenschutzerklärung</h1>
  <section class="card"><h2>1. Verantwortlicher</h2><p>Assad Mehmood, Norrbåcksgatan 43, lgh 1101, 216 24 Malmö, Schweden. E-Mail: <a href="mailto:kontakt@fuehrerscheinklar.de">kontakt@fuehrerscheinklar.de</a></p>
  <h2>2. Hosting und Server-Logs</h2><p>Die Website wird bei Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Zypern, gehostet. Beim Aufruf verarbeitet der Server technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse und Browserkennung, um die Seite bereitzustellen und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Server-Logs werden nach kurzer Zeit automatisch gelöscht.</p>
  <h2>3. Lernfortschritt im Browser</h2><p>Deinen Lernfortschritt (XP, Serie, Lektionen, Quiz-Ergebnisse) speichern wir nur im lokalen Speicher deines Browsers (Schlüssel „fuehrerscheinklar.v1“). Diese Daten verlassen dein Gerät nicht und werden nicht an uns übertragen. Die Speicherung ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit löschen, indem du die Website-Daten in deinem Browser entfernst.</p>
  <h2>4. Schriftarten (Google Fonts)</h2><p>Zur Darstellung laden wir Schriftarten von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird deine IP-Adresse an Google übermittelt; eine Übermittlung an Google LLC in den USA ist möglich. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Rechtsgrundlage ist unser berechtigtes Interesse an einer einheitlichen Darstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
- <h2>5. Kontakt per E-Mail</h2><p>Wenn du uns schreibst, verarbeiten wir deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b oder f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind.</p>
- <h2>6. Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
+ <h2>5. Werbung mit Google AdSense und Einwilligung</h2><p>Diese Website wird durch Werbung finanziert. Dafür nutzen wir Google AdSense, einen Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google und seine Partner können Cookies und ähnliche Technologien einsetzen, um Anzeigen auszuliefern, die Häufigkeit von Anzeigen zu begrenzen, Betrug zu verhindern und die Wirkung von Anzeigen zu messen; bei personalisierter Werbung auch auf Grundlage deiner Besuche auf dieser und anderen Websites. Dabei können Daten wie deine IP-Adresse an Google übertragen werden, auch an Google LLC in den USA, die nach dem EU-US Data Privacy Framework zertifiziert ist.</p><p>Beim ersten Besuch fragen wir über die Einwilligungsplattform von Google (eine nach dem IAB Transparency and Consent Framework zertifizierte Lösung) nach deiner Einwilligung. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung werden nur technisch notwendige Cookies gesetzt; gegebenenfalls zeigen wir nicht personalisierte Anzeigen. Du kannst deine Einwilligung jederzeit über den Link „Datenschutzeinstellungen“ am Ende jeder Seite ändern oder widerrufen. Weitere Informationen: <a href="https://policies.google.com/technologies/partner-sites">Wie Google Daten von Partner-Websites verwendet</a>.</p>
+ <h2>6. Kontakt per E-Mail</h2><p>Wenn du uns schreibst, verarbeiten wir deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b oder f DSGVO) und löschen sie, sobald sie nicht mehr erforderlich sind.</p>
+ <h2>7. Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren.</p>
  <p class="meta">Stand: Dezember 2026</p></section></div>${foot()}`}
 function notFound(){V.innerHTML=`<div class="page"><h1 tabindex="-1">Seite nicht gefunden</h1><p>Diese Seite gibt es nicht (mehr). Vielleicht hilft dir die Suche oben.</p><p><a class="btn pri" href="#start">Zur Startseite</a></p></div>${foot()}`}
 function focusH(){const h=V.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}window.scrollTo(0,0)}
@@ -728,7 +740,7 @@ function focusH(){const h=V.querySelector('h1');if(h){h.setAttribute('tabindex',
 /* ---------- seiten-adressen ---------- */
 const slug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const LSLUG={vorfahrt:'vorfahrtsregeln',tempo:'geschwindigkeit',zeichen:'verkehrszeichen-lesen',alkohol:'alkohol-und-probezeit',autobahn:'autobahn'};
-const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',impressum:'/impressum/',datenschutz:'/datenschutz/',fehlt:'/404.html'};
+const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',impressum:'/impressum/',kontakt:'/kontakt/',datenschutz:'/datenschutz/',fehlt:'/404.html'};
 function P2(r){if(BASE[r])return BASE[r];let m;
  if((m=r.match(/^lektion-(\w+)$/))&&LSLUG[m[1]])return '/lernen/'+LSLUG[m[1]]+'/';
  if((m=r.match(/^schild-([\w-]+)$/))){const s=signById(m[1]);if(s)return '/verkehrszeichen/'+slug(s.de)+'-'+s.id+'/'}
@@ -751,6 +763,7 @@ function metaFor(h){const t1=V.querySelector('h1')?.textContent||'';let m;
   kreuzung:['Rechts vor links üben: Wer fährt zuerst? | Führerscheinklar','Interaktive Kreuzung ohne Schilder: Bestimme die richtige Reihenfolge und spiele die Situation Schritt für Schritt ab.'],
   fortschritt:['Dein Lernfortschritt | Führerscheinklar','Deine XP, Serie, Lektionen und Quiz-Ergebnisse auf einen Blick.'],
   suche:['Suche | Führerscheinklar','Verkehrszeichen, Regeln und Führerschein-Schritte durchsuchen.'],
+  kontakt:['Kontakt | Führerscheinklar','So erreichst du Führerscheinklar: Fragen, Hinweise auf Fehler und Vorschläge für neue Themen per E-Mail.'],
   impressum:['Impressum | Führerscheinklar','Impressum von Führerscheinklar (fuehrerscheinklar.de) nach § 5 DDG.'],
   datenschutz:['Datenschutzerklärung | Führerscheinklar','Datenschutzerklärung von Führerscheinklar (fuehrerscheinklar.de).'],
   fehlt:['Seite nicht gefunden | Führerscheinklar','Diese Seite gibt es nicht.']};
@@ -769,8 +782,9 @@ function route(){cancelAnimationFrame(anim);clearTimeout(anim);
  if(h==='start')home();else if(h==='fahrplan')roadmap();else if(h==='umschreiben')exchange();else if(h==='glossar')glossary();else if(h==='lernen')learn();
  else if((m=h.match(/^lektion-(\w+)$/))){if(L&&L.id!==m[1])L=null;lesson(m[1])}
  else if(h==='schilder')signs();else if((m=h.match(/^schild-([\w-]+)$/)))sign(m[1]);
- else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else if(h==='impressum')impressum();else if(h==='datenschutz')datenschutz();else notFound();
+ else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else if(h==='impressum')impressum();else if(h==='kontakt')kontakt();else if(h==='datenschutz')datenschutz();else notFound();
  setNav(h.split('-')[0]);renderStats();fixLinks();setMeta(h)}
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('#cmp-link');if(!l)return;e.preventDefault();window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(()=>window.googlefc.showRevocationMessage())});
 document.addEventListener('keydown',e=>{if(CUR!=='kreuzung'||e.target.matches('input,textarea'))return;
  if(/^[1-4]$/.test(e.key)&&!JS.checked){JS.pick=JOPTS[+e.key-1][0];junction();V.querySelector(`[data-j="${JS.pick}"]`).focus()}
  else if(e.key==='Enter'&&JS.pick&&!JS.checked&&!e.target.matches('button,a,summary'))checkJ();

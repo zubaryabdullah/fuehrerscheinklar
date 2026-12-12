@@ -10,6 +10,9 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = (ROOT / '_src' / 'app.html').read_text(encoding='utf-8')
+# Ratgeber- und Zeichentexte als <template> einfügen (werden von app.html per G()/SG() gelesen)
+EXTRA = ''.join((ROOT / '_src' / f).read_text(encoding='utf-8') for f in ('guides_a.html', 'guides_b.html', 'guides_c.html', 'signs_more.html', 'hubs.html'))
+APP = APP.replace('<template id="foot">', EXTRA + '\n<template id="foot">', 1)
 SITE = 'https://fuehrerscheinklar.de'
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 
@@ -34,6 +37,8 @@ async def main():
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         pg = await (await b.new_context(reduced_motion='reduce')).new_page()
         await pg.route('**/fonts.googleapis.com/**', lambda r: r.abort())
+        await pg.route('**/pagead2.googlesyndication.com/**', lambda r: r.abort())
+        await pg.route('**/fundingchoicesmessages.google.com/**', lambda r: r.abort())
         await pg.goto(base + '/')
         paths = await pg.evaluate('window.__PATHS')
         for path in paths:
@@ -78,6 +83,7 @@ async def main():
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n', encoding='utf-8')
+    (ROOT / 'ads.txt').write_text('google.com, pub-9418029122617080, DIRECT, f08c47fec0942fa0\n', encoding='utf-8')
     print(f'{len(out)} Seiten gebaut, {len(index)} in der Sitemap')
 
 
