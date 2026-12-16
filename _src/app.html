@@ -293,6 +293,13 @@ details.txt summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;
 @media (max-width:720px){.foot2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.guide{margin-top:24px}.guide h2{font-size:clamp(22px,2.6vw,27px);margin-bottom:12px}.guide h3{font-size:20px;margin:22px 0 8px}.guide p,.guide li{max-width:72ch}.guide li{margin-bottom:6px}.tw{overflow-x:auto;margin:12px 0}.tw table{border-collapse:collapse;width:100%;font-size:15px}.tw th,.tw td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tw th{font-weight:800}</style>
+<style>.guide p,.guide li,.guide td{overflow-wrap:break-word;hyphens:auto}.rgq{background:color-mix(in srgb,var(--yellow) 16%,var(--card));border:1px solid color-mix(in srgb,var(--yellow) 55%,var(--line));border-radius:16px;padding:16px 18px;margin:0 0 20px}.rgq b{font-weight:800}.rgq .lbl{display:block;font:800 13px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-bottom:4px}
+.rc{margin:0 0 22px}.rc h2{font-size:22px;margin-bottom:12px}.rcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 16px}.rcf label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}.rcf input,.rcf select{width:100%;font:600 17px "Nunito Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}.rcf input:focus,.rcf select:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--yellow) 55%,transparent)}.rcf small{display:block;color:var(--slate);font-size:13px;margin-top:3px}
+.rcchk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.rcchk input{width:22px;height:22px;min-height:0;accent-color:var(--emerald)}
+.rco{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.rcbig{font:900 clamp(30px,5vw,40px) Nunito,sans-serif;color:var(--emerald);line-height:1.1}.rcsub{color:var(--slate);margin:2px 0 12px}.rck{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.rck div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.rck span{display:block;font-size:13px;color:var(--slate)}.rck b{font:800 20px Nunito,sans-serif}
+.rcbar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:12px 0 4px;background:var(--line)}.rcbar i{display:block}.rcbar .r1{background:#F4B942}.rcbar .r2{background:var(--emerald)}.rclg{display:flex;gap:16px;font-size:13px;color:var(--slate)}.rclg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.rgfaq details{border-bottom:1px solid var(--line);padding:4px 0}.rgfaq summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}.rgfaq p{margin:4px 0 12px;max-width:72ch}.rgsrc li{margin-bottom:4px}
+.rghub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 8px}.rghub a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.rghub a:hover{border-color:var(--emerald)}.rghub small{display:block;color:var(--slate);font-size:14px;margin-top:4px}.rghub .tag{font:800 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--emerald)}</style>
 <template id="foot"><footer class="foot2">
   <div><h2>Über diesen Leitfaden</h2><p>Stand: <b>7. Dezember 2026</b>. Führerscheinklar (fuehrerscheinklar.de) erklärt den Pkw-Führerschein Klasse B nach den heute geltenden Regeln. Eine vom Bundestag beschlossene Reform soll Ausbildung und Prüfung voraussichtlich ab <b>1. Juli 2027</b> ändern; bis dahin gilt das bisherige System.</p>
   <p>Anforderungen und Gebühren unterscheiden sich je nach Fahrerlaubnisbehörde und persönlicher Situation. Angaben mit <span class="draft">Entwurf: prüfen</span> müssen noch bei deiner Behörde bestätigt werden. Allgemeine Information, keine Rechtsberatung. Alle Übungsfragen sind eigene Fragen und stammen nicht aus dem amtlichen Fragenkatalog.</p></div>
@@ -343,7 +350,7 @@ const I={
 const NAV=[
  ['Start',[['start','Übersicht',I.home]]],
  ['Lernen',[['lernen','Lernpfad',I.book],['tests','Übungstests',I.target],['kreuzung','Kreuzung üben',I.cross]]],
- ['Nachschlagen',[['fahrplan','Fahrplan zum Führerschein',I.map],['umschreiben','Ausländischer Führerschein',I.globe],['schilder','Verkehrszeichen',I.sign],['glossar','Begriffe A–Z',I.abc]]],
+ ['Nachschlagen',[['fahrplan','Fahrplan zum Führerschein',I.map],['umschreiben','Ausländischer Führerschein',I.globe],['schilder','Verkehrszeichen',I.sign],['glossar','Begriffe A–Z',I.abc],['ratgeber','Ratgeber & Rechner',I.book]]],
  ['Du',[['fortschritt','Dein Fortschritt',I.chart]]]
 ];
 document.getElementById('sidenav').innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>${items.map(([h,l,ic])=>`<a class="it" href="#${h}" data-nav="${h}">${ic}<span>${l}</span></a>`).join('')}`).join('');
@@ -480,7 +487,9 @@ const Q=[
 const qById=id=>Q.find(q=>q.id===id);
 
 /* ---------- suche ---------- */
+const RG=JSON.parse(document.getElementById('rg-data').textContent);const rgById=id=>RG.find(r=>r.id===id);
 const IDX=[
+ ...RG.map(r=>({k:r.nav,title:r.kurz,sub:r.desc,href:'#rg-'+r.id,text:[r.kurz,r.h1,r.desc,r.faqs.map(f=>f[0]).join(' ')].join(' ')})),
  ...SIGNS.map(s=>({k:'Zeichen',title:`${s.de} (Zeichen ${s.id.replace('-','.')})`,sub:s.means,href:'#schild-'+s.id,text:[s.de,s.en,s.kw,'zeichen '+s.id,'schild '+s.id,s.id.replace('-','.'),s.means].join(' ')})),
  ...LESSONS.map(l=>({k:'Lektion',title:TOPICS[l.id],sub:l.cards[0][1].replace(/<[^>]+>/g,''),href:'#lektion-'+l.id,text:TOPICS[l.id]+' '+l.cards.map(c=>c.join(' ')).join(' ')})),
  ...ROAD.map((r,i)=>({k:'Fahrplan',title:`Schritt ${i+1}: ${r.t}`,sub:r.b.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,120)+'…',href:'#fahrplan',text:r.t+' '+r.b.replace(/<[^>]+>/g,' ')})),
@@ -529,7 +538,7 @@ function animate(box,from,to,done){cancelAnimationFrame(anim);clearTimeout(anim)
 const V=document.getElementById('view');
 const foot=()=>document.getElementById('foot').innerHTML;
 const nextLesson=()=>LESSONS.find(l=>!P.lessons[l.id])||null;
-function setNav(r){const m={start:'start',fahrplan:'fahrplan',umschreiben:'umschreiben',lernen:'lernen',lektion:'lernen',schilder:'schilder',schild:'schilder',tests:'tests',kreuzung:'kreuzung',fortschritt:'fortschritt',glossar:'glossar'}[r];
+function setNav(r){const m={start:'start',fahrplan:'fahrplan',umschreiben:'umschreiben',lernen:'lernen',lektion:'lernen',schilder:'schilder',schild:'schilder',tests:'tests',kreuzung:'kreuzung',fortschritt:'fortschritt',glossar:'glossar',ratgeber:'ratgeber',rg:'ratgeber'}[r];
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function ring(v,max){const p=Math.min(1,v/max),r=36,c=2*Math.PI*r;return`<svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-family="Nunito,Arial" font-weight="900" font-size="18" fill="currentColor">${Math.round(p*100)}%</text></svg>`}
 
@@ -622,6 +631,47 @@ ${G('fahrplan')}
  <p class="meta">Anforderungen unterscheiden sich je nach Fahrerlaubnisbehörde; im Zweifel entscheidet deine Führerscheinstelle.</p></div>${foot()}`;
  V.querySelectorAll('.chk').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.r;if(P.road[id])delete P.road[id];else{P.road[id]=1;addXp(5)}save(P);roadmap();V.querySelector(`[data-r="${id}"]`).focus()}));
 }
+function rgHub(){const calcs=RG.filter(r=>r.calc),gs=RG.filter(r=>!r.calc);const card=r=>`<a href="#rg-${r.id}"><span class="tag">${r.nav}</span><b style="display:block;font-size:18px">${r.kurz}</b><small>${r.desc}</small></a>`;
+ V.innerHTML=`<div class="page doc" style="max-width:1000px"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#287A59" stroke-width="1.8">${I.book.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Ratgeber und Rechner zum Führerschein',[['Themen',RG.length],['Zuletzt geprüft','16. Dezember 2026']])}
+ <p>Kosten, Klassen, Sehtest, Erste Hilfe, Probezeit und mehr: Antworten auf die häufigsten Fragen rund um den Führerschein, jeweils mit den Regeln aus StVG und Fahrerlaubnis-Verordnung und Rechenbeispielen.</p>
+ <h2 style="margin-top:22px">Rechner</h2><div class="rghub">${calcs.map(card).join('')}</div>
+ <h2 style="margin-top:22px">Ratgeber</h2><div class="rghub">${gs.map(card).join('')}</div>
+ <section class="card guide"><h2>So nutzt du die Ratgeber</h2><p>Jeder Ratgeber beginnt mit einer kurzen Antwort, danach folgen die genauen Regeln, Tabellen, ein Rechenbeispiel und die häufigsten Fragen. Am Ende jeder Seite findest du die offiziellen Quellen, meist Paragrafen aus dem Straßenverkehrsgesetz und der Fahrerlaubnis-Verordnung auf gesetze-im-internet.de. Gebühren, die nicht bundesweit festgelegt sind, kennzeichnen wir als Spanne oder Beispiel, weil Fahrschulen und Behörden sie selbst bestimmen.</p><p>Die Ratgeber ergänzen den <a href="#fahrplan">Fahrplan zum Führerschein</a> und den <a href="#lernen">Lernpfad</a>. Sie sind allgemeine Information und keine Rechtsberatung; im Einzelfall entscheidet deine Fahrerlaubnisbehörde.</p></section></div>${foot()}`}
+function rgPage(id){const r=rgById(id);if(!r)return notFound();
+ const calc=r.calc==='bremsweg'?calcBremsHTML():r.calc==='kosten'?calcKostenHTML():'';
+ V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">Führerscheinklar</a> / <a href="#ratgeber">Ratgeber</a></div>
+ ${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#287A59" stroke-width="1.8">${(r.calc?I.target:I.book).replace(/<\/?svg[^>]*>/g,'')}</svg>`,r.h1,[...r.props,['Zuletzt geprüft','16. Dezember 2026']])}
+ <div class="rgq"><span class="lbl">Kurz beantwortet</span>${r.ans}</div>${calc}${G('rg-'+r.id)}
+ <section class="card guide rgfaq"><h2>Häufige Fragen</h2>${r.faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section>
+ <section class="card guide"><h2>Quellen</h2><ul class="rgsrc">${r.src.map(x=>`<li><a href="${x[1]}" rel="noopener">${x[0]}</a></li>`).join('')}</ul><p class="meta">Allgemeine Information, keine Rechtsberatung. Gebühren und Anforderungen können sich je nach Behörde unterscheiden.</p></section>
+ <p><a class="btn ghost" href="#ratgeber">Alle Ratgeber und Rechner</a></p></div>${foot()}`;
+ if(r.calc==='bremsweg')calcBremsRun();if(r.calc==='kosten')calcKostenRun()}
+const fmtM=x=>(Math.round(x*10)/10).toLocaleString('de-DE')+' m';const fmtE=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+function calcBremsHTML(){return`<section class="card rc" aria-label="Bremsweg-Rechner"><h2>Bremsweg-Rechner</h2><div class="rcg">
+ <div class="rcf"><label for="bv">Geschwindigkeit (km/h)</label><input id="bv" type="number" inputmode="numeric" min="5" max="250" step="5" value="50"></div>
+ <div class="rcf"><label for="bm">Berechnung</label><select id="bm"><option value="n">Faustformel: normale Bremsung</option><option value="g">Faustformel: Gefahrbremsung</option><option value="p">Physikalisch</option></select></div>
+ <div class="rcf bp"><label for="bt">Reaktionszeit</label><select id="bt"><option value="0.8">0,8 s (sehr aufmerksam)</option><option value="1" selected>1,0 s (Standard)</option><option value="1.2">1,2 s</option><option value="1.5">1,5 s (müde)</option><option value="2">2,0 s (abgelenkt)</option></select></div>
+ <div class="rcf bp"><label for="ba">Fahrbahn</label><select id="ba"><option value="8">trocken (8 m/s²)</option><option value="6">nass (6 m/s²)</option><option value="3">Schnee (3 m/s²)</option><option value="1.5">Eis (1,5 m/s²)</option></select><small>Richtwerte; reale Werte hängen von Reifen und Fahrzeug ab.</small></div></div>
+ <div class="rco" aria-live="polite"><span class="meta">Anhalteweg</span><div class="rcbig" id="bo">–</div><p class="rcsub" id="bs"></p>
+ <div class="rcbar" aria-hidden="true"><i class="r1" id="b1"></i><i class="r2" id="b2"></i></div><div class="rclg"><span><i style="background:#F4B942"></i>Reaktionsweg</span><span><i style="background:var(--emerald)"></i>Bremsweg</span></div>
+ <div class="rck" style="margin-top:12px"><div><span>Reaktionsweg</span><b id="br">–</b></div><div><span>Bremsweg</span><b id="bb">–</b></div><div><span>Anhalteweg</span><b id="bh">–</b></div></div></div></section>`}
+function calcBremsRun(){const $=id=>document.getElementById(id);const run=()=>{const v=Math.max(0,parseFloat(String($('bv').value).replace(',','.'))||0),m=$('bm').value;
+ V.querySelectorAll('.bp').forEach(e=>e.style.display=m==='p'?'':'none');let r,b,txt;
+ if(m==='p'){const ms=v/3.6,t=+$('bt').value,a=+$('ba').value;r=ms*t;b=ms*ms/(2*a);txt=`${v} km/h = ${(Math.round(ms*10)/10).toLocaleString('de-DE')} m/s · Reaktionszeit ${String(t).replace('.',',')} s · Verzögerung ${String(a).replace('.',',')} m/s²`}
+ else{const k=v/10;r=k*3;b=k*k/(m==='g'?2:1);txt=m==='g'?`(${v} ÷ 10) × 3 + (${v} ÷ 10)² ÷ 2`:`(${v} ÷ 10) × 3 + (${v} ÷ 10)²`}
+ const h=r+b;$('bo').textContent=fmtM(h);$('bs').textContent=txt;$('br').textContent=fmtM(r);$('bb').textContent=fmtM(b);$('bh').textContent=fmtM(h);$('b1').style.width=(h?r/h*100:0)+'%';$('b2').style.width=(h?b/h*100:0)+'%'};
+ ['bv','bm','bt','ba'].forEach(id=>{$(id).addEventListener('input',run);$(id).addEventListener('change',run)});run()}
+const KF=[['kg','Grundbetrag der Fahrschule (€)',450],['kn','Anzahl Übungsstunden',22],['kp','Preis je Übungsstunde (€)',65],['ks','Preis je Sonderfahrt (€)',75],['kl','Lernmaterial / App (€)',100],['kt','Vorstellung Theorieprüfung (€)',100],['kv','Vorstellung praktische Prüfung (€)',220],['kb','Antrag Fahrerlaubnisbehörde (€)',45],['ke','Erste-Hilfe-Kurs (€)',50],['kf','Passfoto (€)',12]];
+function calcKostenHTML(){return`<section class="card rc" aria-label="Führerschein-Kostenrechner"><h2>Führerschein-Kostenrechner Klasse B</h2><p class="meta" style="margin-top:-6px">Trage die Preise deiner Fahrschule ein. Feste Gebühren: Theorieprüfung 24,99 €, praktische Prüfung 129,83 €, Sehtest 6,43 €, 12 Sonderfahrten.</p><div class="rcg">
+ ${KF.map(([id,l,v])=>`<div class="rcf"><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" min="0" step="1" value="${v}"></div>`).join('')}</div>
+ <div class="rcg" style="margin-top:10px"><label class="rcchk"><input type="checkbox" id="kwt"> Theorieprüfung wiederholen</label><label class="rcchk"><input type="checkbox" id="kwp"> Praktische Prüfung wiederholen (+3 Übungsstunden)</label></div>
+ <div class="rco" aria-live="polite"><span class="meta">Geschätzte Gesamtkosten</span><div class="rcbig" id="ko">–</div><p class="rcsub" id="ks2"></p>
+ <div class="rck"><div><span>Fahrstunden und Sonderfahrten</span><b id="k1">–</b></div><div><span>Fahrschule sonst</span><b id="k2">–</b></div><div><span>Prüfungsgebühren</span><b id="k3">–</b></div><div><span>Behörde, Sehtest, Erste Hilfe, Foto</span><b id="k4">–</b></div></div></div></section>`}
+function calcKostenRun(){const $=id=>document.getElementById(id);const n=id=>Math.max(0,parseFloat(String($(id).value).replace(',','.'))||0);const run=()=>{const wt=$('kwt').checked,wp=$('kwp').checked;
+ const std=(n('kn')+(wp?3:0))*n('kp')+12*n('ks'),fs=n('kg')+n('kl')+n('kt')*(wt?2:1)+n('kv')*(wp?2:1),pr=24.99*(wt?2:1)+129.83*(wp?2:1),am=n('kb')+6.43+n('ke')+n('kf'),t=std+fs+pr+am;
+ $('ko').textContent=fmtE(t);$('k1').textContent=fmtE(std);$('k2').textContent=fmtE(fs);$('k3').textContent=fmtE(pr);$('k4').textContent=fmtE(am);
+ $('ks2').textContent=t<2500?'unter der ADAC-Spanne von etwa 2.500–4.500 €':t>4500?'über der ADAC-Spanne von etwa 2.500–4.500 €':'innerhalb der ADAC-Spanne von etwa 2.500–4.500 € (Durchschnitt laut Bundesregierung: rund 3.400 €)'};
+ V.querySelectorAll('.rc input').forEach(e=>{e.addEventListener('input',run);e.addEventListener('change',run)});run()}
 function exchange(){
  V.innerHTML=`<div class="page doc"><div class="crumb"><a href="#start">Führerscheinklar</a> / Nachschlagen</div>
  ${docHead(`<svg viewBox="0 0 24 24" fill="none" stroke="#2F5DA8" stroke-width="1.8">${I.globe.replace(/<\/?svg[^>]*>/g,'')}</svg>`,'Mit ausländischem Führerschein in Deutschland',[['Für','Neu Zugezogene'],['Zuletzt geprüft','7. Dezember 2026'],['Quelle','<a href="https://www.gesetze-im-internet.de/fev_2010/">FeV §§ 29, 31, Anlage 11</a>']])}
@@ -740,12 +790,13 @@ function focusH(){const h=V.querySelector('h1');if(h){h.setAttribute('tabindex',
 /* ---------- seiten-adressen ---------- */
 const slug=t=>String(t).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const LSLUG={vorfahrt:'vorfahrtsregeln',tempo:'geschwindigkeit',zeichen:'verkehrszeichen-lesen',alkohol:'alkohol-und-probezeit',autobahn:'autobahn'};
-const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',impressum:'/impressum/',kontakt:'/kontakt/',datenschutz:'/datenschutz/',fehlt:'/404.html'};
+const BASE={start:'/',fahrplan:'/fahrplan/',umschreiben:'/auslaendischer-fuehrerschein/',glossar:'/begriffe/',lernen:'/lernen/',schilder:'/verkehrszeichen/',tests:'/uebungstests/',kreuzung:'/kreuzung-ueben/',fortschritt:'/fortschritt/',suche:'/suche/',impressum:'/impressum/',kontakt:'/kontakt/',datenschutz:'/datenschutz/',ratgeber:'/ratgeber/',fehlt:'/404.html'};
 function P2(r){if(BASE[r])return BASE[r];let m;
  if((m=r.match(/^lektion-(\w+)$/))&&LSLUG[m[1]])return '/lernen/'+LSLUG[m[1]]+'/';
+ if((m=r.match(/^rg-(\w+)$/))){const g=rgById(m[1]);if(g)return '/'+g.slug+'/'}
  if((m=r.match(/^schild-([\w-]+)$/))){const s=signById(m[1]);if(s)return '/verkehrszeichen/'+slug(s.de)+'-'+s.id+'/'}
  return '/'}
-const ROUTES=[...Object.keys(BASE),...LESSONS.map(l=>'lektion-'+l.id),...SIGNS.map(s=>'schild-'+s.id)];
+const ROUTES=[...Object.keys(BASE),...RG.map(r=>'rg-'+r.id),...LESSONS.map(l=>'lektion-'+l.id),...SIGNS.map(s=>'schild-'+s.id)];
 const PATHS={};ROUTES.forEach(r=>PATHS[P2(r)]=r);window.__PATHS=Object.keys(PATHS);
 function fixLinks(root){(root||document).querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href').slice(1);if(h&&h!=='main'&&ROUTES.includes(h))a.setAttribute('href',P2(h))})}
 new MutationObserver(()=>fixLinks()).observe(document.body,{childList:true,subtree:true});
@@ -763,16 +814,19 @@ function metaFor(h){const t1=V.querySelector('h1')?.textContent||'';let m;
   kreuzung:['Rechts vor links üben: Wer fährt zuerst? | Führerscheinklar','Interaktive Kreuzung ohne Schilder: Bestimme die richtige Reihenfolge und spiele die Situation Schritt für Schritt ab.'],
   fortschritt:['Dein Lernfortschritt | Führerscheinklar','Deine XP, Serie, Lektionen und Quiz-Ergebnisse auf einen Blick.'],
   suche:['Suche | Führerscheinklar','Verkehrszeichen, Regeln und Führerschein-Schritte durchsuchen.'],
+  ratgeber:['Führerschein Ratgeber und Rechner | Führerscheinklar','Kosten, Klassen, Sehtest, Erste-Hilfe-Kurs, Probezeit, B196, BE und Bremsweg-Rechner: Ratgeber rund um den Führerschein mit Regeln, Beispielen und Quellen.'],
   kontakt:['Kontakt | Führerscheinklar','So erreichst du Führerscheinklar: Fragen, Hinweise auf Fehler und Vorschläge für neue Themen per E-Mail.'],
   impressum:['Impressum | Führerscheinklar','Impressum von Führerscheinklar (fuehrerscheinklar.de) nach § 5 DDG.'],
   datenschutz:['Datenschutzerklärung | Führerscheinklar','Datenschutzerklärung von Führerscheinklar (fuehrerscheinklar.de).'],
   fehlt:['Seite nicht gefunden | Führerscheinklar','Diese Seite gibt es nicht.']};
  if(M[h])return M[h];
+ if((m=h.match(/^rg-(\w+)$/))){const g=rgById(m[1]);return[g.title,g.desc]}
  if((m=h.match(/^lektion-(\w+)$/))){const l=LESSONS.find(x=>x.id===m[1]);return[TOPICS[l.id]+' einfach erklärt | Führerscheinklar',(l.cards.map(c=>c[1]).join(' ').replace(/<[^>]+>/g,'')).slice(0,150).replace(/\s\S*$/,'')+' …']}
  if((m=h.match(/^schild-([\w-]+)$/))){const s=signById(m[1]);const nr=s.id.replace('-','.');return[`Zeichen ${nr}: ${s.de} – Bedeutung | Führerscheinklar`,`${s.de} (Zeichen ${nr}): ${s.means}`.slice(0,155).replace(/\s\S*$/,'')+' …']}
  return[t1+' | Führerscheinklar','']}
 function setMeta(h){const[t,d]=metaFor(h);document.title=t;const q=(sel,attr,val)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,val)};
  const url=SITE+(h==='fehlt'?'/':P2(h));q('meta[name="description"]','content',d);q('link[rel="canonical"]','href',url);q('meta[property="og:url"]','content',url);q('meta[property="og:title"]','content',t);q('meta[property="og:description"]','content',d);
+ let ld=document.getElementById('ld');if(ld)ld.remove();{const g=(m=>m&&rgById(m[1]))(h.match(/^rg-(\w+)$/));if(g){const strip=x=>String(x).replace(/<[^>]+>/g,'');const graph=[{'@type':g.calc?'WebApplication':'Article',...(g.calc?{name:g.kurz,applicationCategory:'UtilitiesApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'EUR'}}:{headline:g.h1,author:{'@type':'Organization',name:'Führerscheinklar',url:SITE+'/'},publisher:{'@type':'Organization',name:'Führerscheinklar',url:SITE+'/'},dateModified:'2026-12-16'}),description:g.desc,url,inLanguage:'de-DE'},{'@type':'FAQPage',mainEntity:g.faqs.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:strip(f[1])}}))},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Führerscheinklar',item:SITE+'/'},{'@type':'ListItem',position:2,name:'Ratgeber',item:SITE+'/ratgeber/'},{'@type':'ListItem',position:3,name:g.kurz,item:url}]}];const sc=document.createElement('script');sc.type='application/ld+json';sc.id='ld';sc.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.appendChild(sc)}}
  let r=document.querySelector('meta[name="robots"]');if(!r){r=document.createElement('meta');r.name='robots';document.head.appendChild(r)}r.content=(h==='fortschritt'||h==='suche'||h==='fehlt'||h==='impressum'||h==='datenschutz')?'noindex, follow':'index, follow'}
 let CUR='start';
 function route(){cancelAnimationFrame(anim);clearTimeout(anim);
@@ -782,6 +836,7 @@ function route(){cancelAnimationFrame(anim);clearTimeout(anim);
  if(h==='start')home();else if(h==='fahrplan')roadmap();else if(h==='umschreiben')exchange();else if(h==='glossar')glossary();else if(h==='lernen')learn();
  else if((m=h.match(/^lektion-(\w+)$/))){if(L&&L.id!==m[1])L=null;lesson(m[1])}
  else if(h==='schilder')signs();else if((m=h.match(/^schild-([\w-]+)$/)))sign(m[1]);
+ else if(h==='ratgeber')rgHub();else if((m=h.match(/^rg-(\w+)$/)))rgPage(m[1]);
  else if(h==='tests')quiz();else if(h==='kreuzung')junction();else if(h==='fortschritt')progress();else if(h==='suche')searchView();else if(h==='impressum')impressum();else if(h==='kontakt')kontakt();else if(h==='datenschutz')datenschutz();else notFound();
  setNav(h.split('-')[0]);renderStats();fixLinks();setMeta(h)}
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('#cmp-link');if(!l)return;e.preventDefault();window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(()=>window.googlefc.showRevocationMessage())});
